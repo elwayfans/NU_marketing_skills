@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neumont Cybersecurity Certificate — Pricing Recommendation</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: #1a1a2e;
+    line-height: 1.5;
+    font-size: 11pt;
+    background: #fff;
+  }
+  .page { page-break-after: always; padding: 0.75in; }
+  .page:last-child { page-break-after: avoid; }
+
+  /* Cover */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    padding: 1.5in;
+  }
+  .cover-label {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 10pt;
+    color: #6c63ff;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .cover h1 {
+    font-size: 32pt;
+    line-height: 1.15;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+    font-weight: 800;
+  }
+  .cover h1 span { color: #6c63ff; }
+  .cover .subtitle {
+    font-size: 14pt;
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+  .cover-meta {
+    font-size: 10pt;
+    color: #888;
+    line-height: 1.8;
+  }
+  .cover-meta strong { color: #555; }
+  .cover-bar {
+    width: 60px;
+    height: 4px;
+    background: #6c63ff;
+    margin-bottom: 32px;
+    border-radius: 2px;
+  }
+
+  /* Section headers */
+  h2 {
+    font-size: 18pt;
+    color: #1a1a2e;
+    margin: 28px 0 12px;
+    font-weight: 700;
+    border-bottom: 2px solid #6c63ff;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 13pt;
+    color: #6c63ff;
+    margin: 20px 0 8px;
+    font-weight: 700;
+  }
+  h4 {
+    font-size: 11pt;
+    color: #1a1a2e;
+    margin: 14px 0 6px;
+    font-weight: 700;
+  }
+  p { margin: 6px 0; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 10pt;
+  }
+  th {
+    background: #1a1a2e;
+    color: #fff;
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 600;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  tr:nth-child(even) td { background: #f8f8fc; }
+  .highlight-row td {
+    background: #eef0ff !important;
+    font-weight: 700;
+    color: #6c63ff;
+  }
+
+  /* Callout boxes */
+  .callout {
+    background: #f0f0ff;
+    border-left: 4px solid #6c63ff;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout-red {
+    background: #fff5f5;
+    border-left: 4px solid #e53e3e;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout-green {
+    background: #f0fff4;
+    border-left: 4px solid #38a169;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout strong { color: #1a1a2e; }
+
+  /* Lists */
+  ul, ol { margin: 8px 0 8px 24px; }
+  li { margin: 4px 0; }
+
+  /* Tier cards */
+  .tiers {
+    display: flex;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .tier-card {
+    flex: 1;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+  }
+  .tier-card.recommended {
+    border: 2px solid #6c63ff;
+    box-shadow: 0 2px 12px rgba(108,99,255,0.15);
+  }
+  .tier-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #6c63ff;
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .tier-card h4 {
+    margin: 4px 0 2px;
+    font-size: 12pt;
+  }
+  .tier-price {
+    font-size: 22pt;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin: 4px 0 2px;
+  }
+  .tier-card.recommended .tier-price { color: #6c63ff; }
+  .tier-monthly {
+    font-size: 9pt;
+    color: #888;
+    margin-bottom: 10px;
+  }
+  .tier-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 9.5pt;
+  }
+  .tier-card li {
+    padding: 3px 0 3px 18px;
+    position: relative;
+  }
+  .tier-card li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    color: #38a169;
+    font-weight: 700;
+  }
+
+  /* Chart placeholder */
+  .bar-chart {
+    margin: 16px 0;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    margin: 6px 0;
+  }
+  .bar-label {
+    width: 180px;
+    font-size: 9.5pt;
+    font-weight: 600;
+    text-align: right;
+    padding-right: 12px;
+  }
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: #f0f0f5;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #fff;
+  }
+  .bar-fill.purple { background: #6c63ff; }
+  .bar-fill.red { background: #e53e3e; }
+  .bar-fill.green { background: #38a169; }
+  .bar-fill.gray { background: #a0aec0; }
+  .bar-fill.blue { background: #3182ce; }
+  .bar-fill.orange { background: #dd6b20; }
+
+  /* Footer */
+  .footer {
+    font-size: 8pt;
+    color: #aaa;
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+  }
+
+  /* Utilities */
+  .text-center { text-align: center; }
+  .text-small { font-size: 9.5pt; }
+  .text-muted { color: #888; }
+  .mt-0 { margin-top: 0; }
+  .mb-0 { margin-bottom: 0; }
+  .bold { font-weight: 700; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER PAGE ============ -->
+<div class="cover page">
+  <div class="cover-label">Pricing Strategy Recommendation</div>
+  <h1>Neumont Cybersecurity &amp;<br>Data Protection <span>Certificate</span></h1>
+  <div class="cover-bar"></div>
+  <div class="subtitle">
+    A data-driven case for restructuring program pricing to unlock enrollment growth and capture market share in cybersecurity education.
+  </div>
+  <div class="cover-meta">
+    <strong>Prepared for:</strong> Neumont University Leadership<br>
+    <strong>Date:</strong> March 19, 2026<br>
+    <strong>Classification:</strong> Internal / Confidential
+  </div>
+</div>
+
+<!-- ============ PAGE 2: THE PROBLEM ============ -->
+<div class="page">
+  <h2>The Problem</h2>
+
+  <div class="callout-red">
+    <strong>Current enrollment: 1&ndash;3 students per start.</strong> With classes starting every 5 weeks (10 starts/year), this translates to roughly 15&ndash;30 students annually and approximately $420,000 in gross revenue. The program is not sustainable at this volume.
+  </div>
+
+  <h3>Current Pricing Position</h3>
+  <p>At <strong>$21,000</strong>, Neumont's Cybersecurity Certificate is the most expensive non-degree, non-SANS option in the market. It sits in a pricing "no-man's-land" &mdash; too expensive to compete with bootcamps, too limited to compete with degree programs at a similar price point.</p>
+
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-label">ISC2 CC</div>
+      <div class="bar-track"><div class="bar-fill green" style="width: 1%;">FREE</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Google Cert (Coursera)</div>
+      <div class="bar-track"><div class="bar-fill green" style="width: 2%;">$150&ndash;$300</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">CompTIA Self-Study</div>
+      <div class="bar-track"><div class="bar-fill gray" style="width: 8%;">$1,700</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Springboard (job guarantee)</div>
+      <div class="bar-track"><div class="bar-fill blue" style="width: 47%;">$9,900</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Fullstack Academy</div>
+      <div class="bar-track"><div class="bar-fill blue" style="width: 52%;">$9K&ndash;$13K</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Flatiron School</div>
+      <div class="bar-track"><div class="bar-fill blue" style="width: 62%;">$12.9K&ndash;$16.9K</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">WGU BS Degree (16 certs)</div>
+      <div class="bar-track"><div class="bar-fill orange" style="width: 85%;">$18K&ndash;$28K</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label nowrap"><strong>Neumont (current)</strong></div>
+      <div class="bar-track"><div class="bar-fill red" style="width: 100%;"><strong>$21,000</strong></div></div>
+    </div>
+  </div>
+
+  <h3>Why Prospects Aren't Buying</h3>
+  <table>
+    <tr><th>Comparison</th><th>What the Prospect Sees</th></tr>
+    <tr><td>vs. WGU ($18K&ndash;$28K)</td><td>"For the same money I can get a full <em>bachelor's degree</em> + 16 certifications"</td></tr>
+    <tr><td>vs. Springboard ($9,900)</td><td>"Half the price AND a job guarantee? Why would I pay double?"</td></tr>
+    <tr><td>vs. Google ($150&ndash;$300)</td><td>"I can get a cybersecurity certificate for $50/month"</td></tr>
+    <tr><td>vs. Self-Study (~$1,700)</td><td>"Same 4 CompTIA exams for 12x less if I study alone"</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Core issue:</strong> Neumont is priced at a premium tier but has zero social proof (no testimonials, no outcomes data, no reviews) and no risk reversal (no job guarantee, no money-back guarantee) to justify that premium. No amount of better ad creative solves a 2x market overpricing.
+  </div>
+</div>
+
+<!-- ============ PAGE 3: VALUE ANALYSIS ============ -->
+<div class="page">
+  <h2>What the Market Will Pay</h2>
+
+  <h3>Perceived Value Breakdown</h3>
+  <p>What a prospect believes each component is worth when shopping the market:</p>
+
+  <table>
+    <tr><th>Value Element</th><th>Market Perceived Value</th><th>Notes</th></tr>
+    <tr><td>CompTIA Security+ prep + exam</td><td>$2,500 &ndash; $3,500</td><td>Highest employer demand</td></tr>
+    <tr><td>CompTIA CySA+ prep + exam</td><td>$2,000 &ndash; $3,000</td><td>Mid-level differentiator</td></tr>
+    <tr><td>CompTIA A+ prep + exams (2)</td><td>$1,500 &ndash; $2,000</td><td>Entry-level foundation</td></tr>
+    <tr><td>CompTIA Network+ prep + exam</td><td>$1,500 &ndash; $2,000</td><td>Supporting cert</td></tr>
+    <tr><td>32 NWCCU-accredited college credits</td><td>$2,000 &ndash; $4,000</td><td>At ~$100/credit avg</td></tr>
+    <tr><td>CompTIA exam fees covered (~$1,700)</td><td>$1,700</td><td>Concrete, tangible</td></tr>
+    <tr><td>Lifetime career support</td><td>$500 &ndash; $1,000</td><td>Low perceived value without outcomes data</td></tr>
+    <tr class="highlight-row"><td><strong>Total Perceived Value</strong></td><td><strong>$11,700 &ndash; $17,200</strong></td><td></td></tr>
+  </table>
+
+  <div class="callout-red">
+    <strong>At $21,000, Neumont is priced above the market's maximum perceived value.</strong> Even generous estimates cap perceived value at ~$17K. The price must sit below this ceiling to convert.
+  </div>
+
+  <h3>The Competitive Pricing Zones</h3>
+
+  <table>
+    <tr><th>Zone</th><th>Price Range</th><th>Who Lives Here</th><th>Neumont Fit?</th></tr>
+    <tr><td>Self-serve / MOOC</td><td>$0 &ndash; $600</td><td>Google, ISC2 CC, Cybrary, Udemy</td><td>No &mdash; can't compete at this floor</td></tr>
+    <tr><td>Structured self-study</td><td>$1,700 &ndash; $4,000</td><td>CompTIA bundles, Codecademy</td><td>Tier 1 entry point opportunity</td></tr>
+    <tr class="highlight-row"><td><strong>Career bootcamp</strong></td><td><strong>$8,000 &ndash; $13,000</strong></td><td><strong>Springboard, Fullstack, Flatiron</strong></td><td><strong>Yes &mdash; this is the target zone</strong></td></tr>
+    <tr><td>Degree program</td><td>$18,000 &ndash; $28,000</td><td>WGU (full BS + 16 certs)</td><td>No &mdash; can't justify degree-level pricing for a certificate</td></tr>
+    <tr><td>Premium / elite</td><td>$7K&ndash;$9K/course</td><td>SANS Institute</td><td>No &mdash; lacks brand equity</td></tr>
+  </table>
+
+  <h3>Why $8,900?</h3>
+  <ol>
+    <li><strong>Below the bootcamp ceiling.</strong> Springboard's $9,900 (with job guarantee) is the anchor. $8,900 without a guarantee but with accreditation + 4 certs + exam fees is a fair trade.</li>
+    <li><strong>Sub-$10K psychology.</strong> $10,000 is a critical threshold. Below it feels "expensive but doable." Above it triggers "major investment / need to finance."</li>
+    <li><strong>Clear air from WGU.</strong> At $8,900, the pitch becomes "pay less for speed" instead of "pay the same for less."</li>
+    <li><strong>Per-cert value win.</strong> $8,900 &divide; 4 certs = $2,225/cert. Springboard = $9,900 for 1 cert. SANS = $7K&ndash;$9K for 1 cert. Neumont wins per-cert value.</li>
+    <li><strong>Within employer tuition assistance limits.</strong> $5,250 is the IRS Section 127 tax-free cap; many employers cover up to $10K. At $8,900, employer-funded enrollment becomes viable.</li>
+  </ol>
+</div>
+
+<!-- ============ PAGE 4: REVENUE MODEL ============ -->
+<div class="page">
+  <h2>Revenue Impact Model</h2>
+
+  <h3>Projected Enrollment &amp; Revenue by Price Point</h3>
+  <p>Based on bootcamp industry benchmarks for programs in the $8K&ndash;$13K range, adjusted for Neumont's market position and current awareness levels.</p>
+
+  <table>
+    <tr><th>Price Point</th><th>Est. Students / Start</th><th>Starts / Year</th><th>Annual Enrollment</th><th>Annual Revenue</th></tr>
+    <tr><td>$21,000 (current)</td><td>2</td><td>10</td><td>20</td><td>$420,000</td></tr>
+    <tr><td>$14,900</td><td>4&ndash;5</td><td>10</td><td>45</td><td>$670,000</td></tr>
+    <tr class="highlight-row"><td><strong>$8,900 (recommended)</strong></td><td><strong>10&ndash;15</strong></td><td><strong>10</strong></td><td><strong>125</strong></td><td><strong>$1,112,500</strong></td></tr>
+    <tr><td>$5,900</td><td>18&ndash;25</td><td>10</td><td>215</td><td>$1,268,500</td></tr>
+  </table>
+
+  <div class="callout-green">
+    <strong>At $8,900 with 12.5 avg enrollments per start:</strong> annual revenue grows from ~$420K to ~$1.1M &mdash; a <strong>165% increase</strong> &mdash; while serving 6x more students. More students also means faster social proof accumulation, which further accelerates growth.
+  </div>
+
+  <h3>Break-Even Sensitivity</h3>
+  <p>Even at the conservative end of enrollment estimates:</p>
+  <table>
+    <tr><th>Scenario</th><th>Students / Start</th><th>Annual Revenue</th><th>vs. Current</th></tr>
+    <tr><td>Conservative (low enrollment lift)</td><td>6</td><td>$534,000</td><td>+27%</td></tr>
+    <tr><td>Moderate (expected)</td><td>10</td><td>$890,000</td><td>+112%</td></tr>
+    <tr><td>Optimistic (strong marketing)</td><td>15</td><td>$1,335,000</td><td>+218%</td></tr>
+  </table>
+  <p class="text-small text-muted">Even the conservative scenario outperforms current revenue, meaning the price reduction is low-risk.</p>
+
+  <h3>The Compounding Effect</h3>
+  <p>Higher enrollment volume creates a virtuous cycle that the current $21K pricing cannot achieve:</p>
+  <ol>
+    <li><strong>More students</strong> &rarr; more testimonials and reviews</li>
+    <li><strong>More testimonials</strong> &rarr; higher conversion rates</li>
+    <li><strong>Higher conversion</strong> &rarr; lower cost per acquisition</li>
+    <li><strong>Lower CPA</strong> &rarr; more budget for growth channels</li>
+    <li><strong>More graduates</strong> &rarr; employer recognition and referrals</li>
+  </ol>
+</div>
+
+<!-- ============ PAGE 5: THREE-TIER STRUCTURE ============ -->
+<div class="page">
+  <h2>Recommended Three-Tier Structure</h2>
+
+  <div class="tiers">
+    <div class="tier-card">
+      <h4>Cybersecurity Foundations</h4>
+      <div class="tier-price">$3,900</div>
+      <div class="tier-monthly">or $345/mo for 12 months</div>
+      <p class="text-small bold">10 weeks &bull; 16 credits &bull; 3 certs</p>
+      <ul>
+        <li>CompTIA A+ prep + exam fees</li>
+        <li>CompTIA Network+ prep + exam fee</li>
+        <li>16 accredited college credits</li>
+        <li>6-month career support access</li>
+        <li>Upgrade path to full certificate</li>
+      </ul>
+      <p class="text-small text-muted" style="margin-top:10px;"><strong>Best for:</strong> Testing the waters. Entry-level IT career start.</p>
+    </div>
+
+    <div class="tier-card recommended">
+      <div class="tier-badge">Recommended</div>
+      <h4>Cybersecurity &amp; Data Protection Certificate</h4>
+      <div class="tier-price">$8,900</div>
+      <div class="tier-monthly">or $785/mo for 12 months</div>
+      <p class="text-small bold">20 weeks &bull; 32 credits &bull; 4 certs</p>
+      <ul>
+        <li>CompTIA A+, Network+, Security+, CySA+</li>
+        <li>All exam fees included (~$1,700 value)</li>
+        <li>32 accredited college credits</li>
+        <li>Hands-on labs + capstone project</li>
+        <li>Lifetime career support</li>
+        <li>DoD 8140/8570 qualifying</li>
+      </ul>
+      <p class="text-small text-muted" style="margin-top:10px;"><strong>Best for:</strong> Career changers, veterans, professionals committed to cybersecurity.</p>
+    </div>
+
+    <div class="tier-card">
+      <h4>Certificate + Career Accelerator</h4>
+      <div class="tier-price">$12,900</div>
+      <div class="tier-monthly">or $1,135/mo for 12 months</div>
+      <p class="text-small bold">20 weeks + 8-week career sprint &bull; 4 certs</p>
+      <ul>
+        <li>Everything in the Certificate tier</li>
+        <li>Job placement guarantee*</li>
+        <li>1:1 career coaching (8 sessions)</li>
+        <li>Interview prep bootcamp</li>
+        <li>Direct employer introductions</li>
+        <li>Resume + LinkedIn optimization</li>
+        <li>Priority support throughout</li>
+      </ul>
+      <p class="text-small text-muted" style="margin-top:10px;"><strong>Best for:</strong> Maximum accountability and career launch support.</p>
+    </div>
+  </div>
+
+  <p class="text-small text-muted">*Job placement guarantee: If you complete the program, earn certifications, and don't receive a job offer within 6 months, the $4,000 tier difference is refunded. Conditions apply.</p>
+
+  <h3>Why Three Tiers?</h3>
+  <table>
+    <tr><th>Tier</th><th>Strategic Role</th><th>Expected Share of Enrollment</th></tr>
+    <tr><td>Foundations ($3,900)</td><td>Reduces sticker shock. Captures self-study defectors. Creates upsell funnel.</td><td>15&ndash;20%</td></tr>
+    <tr class="highlight-row"><td>Certificate ($8,900)</td><td>Core product. Best value. Where 70% of revenue comes from.</td><td>60&ndash;70%</td></tr>
+    <tr><td>Accelerator ($12,900)</td><td>Captures higher willingness-to-pay. Competes directly with Springboard on guarantees.</td><td>15&ndash;20%</td></tr>
+  </table>
+
+  <h3>Payment Plans</h3>
+  <table>
+    <tr><th>Tier</th><th>Pay in Full (Save)</th><th>6-Month Plan</th><th>12-Month Plan</th></tr>
+    <tr><td>Foundations</td><td>$3,900</td><td>$685/mo</td><td>$345/mo</td></tr>
+    <tr class="highlight-row"><td>Certificate</td><td>$8,500 (save $400)</td><td>$1,565/mo</td><td>$785/mo</td></tr>
+    <tr><td>Accelerator</td><td>$12,200 (save $700)</td><td>$2,265/mo</td><td>$1,135/mo</td></tr>
+  </table>
+  <p class="text-small">Lead with the monthly number in all marketing: <strong>"$785/mo for a cybersecurity career"</strong> is a much easier sell than $8,900.</p>
+</div>
+
+<!-- ============ PAGE 6: MILITARY / SCHOLARSHIPS ============ -->
+<div class="page">
+  <h2>Scholarship &amp; Financial Aid Architecture</h2>
+
+  <h3>Military Appreciation Scholarship (Restructured)</h3>
+  <table>
+    <tr><th>Tier</th><th>Sticker Price</th><th>Military Scholarship</th><th>Net Price</th><th>With GI Bill</th></tr>
+    <tr><td>Foundations</td><td>$3,900</td><td>$1,000</td><td>$2,900</td><td>$0 (covered)</td></tr>
+    <tr class="highlight-row"><td>Certificate</td><td>$8,900</td><td>$2,500</td><td>$6,400</td><td><strong>$0 (covered)</strong></td></tr>
+    <tr><td>Accelerator</td><td>$12,900</td><td>$3,000</td><td>$9,900</td><td>Low/no cost</td></tr>
+  </table>
+
+  <div class="callout-green">
+    <strong>Key marketing message for veterans:</strong> "$0 out of pocket for eligible veterans." At $8,900 with a $2,500 scholarship, the remaining $6,400 falls within GI Bill coverage. This is the single strongest conversion message for the military segment.
+  </div>
+
+  <h3>Discount &amp; Scholarship Stack Rules</h3>
+  <table>
+    <tr><th>Discount Type</th><th>Amount</th><th>Stackable With</th></tr>
+    <tr><td>Military Appreciation Scholarship</td><td>Up to $2,500 (Tier 2)</td><td>GI Bill, payment plans</td></tr>
+    <tr><td>Service Scholarship</td><td>Up to $2,500 (Tier 2)</td><td>Payment plans</td></tr>
+    <tr><td>Early Enrollment (48-hour decision)</td><td>$500</td><td>Payment plans</td></tr>
+    <tr><td>Referral Credit</td><td>$500 (both parties)</td><td>Everything</td></tr>
+    <tr><td>Employer Partnership (3+ employees/yr)</td><td>10% off</td><td>Payment plans</td></tr>
+  </table>
+  <p class="text-small"><strong>Floor price:</strong> Never go below $6,400 for the Certificate tier. Below that, perceived program value drops.</p>
+
+  <h3>Employer Tuition Assistance Opportunity</h3>
+  <p>At $8,900, the program falls within most corporate tuition reimbursement limits:</p>
+  <ul>
+    <li><strong>IRS Section 127:</strong> $5,250 tax-free employer education assistance per year</li>
+    <li>Many employers cover $8K&ndash;$15K for job-relevant education</li>
+    <li><strong>Action:</strong> Create a one-page "Employer Tuition Assistance Request" template that prospects can submit to their employers</li>
+  </ul>
+</div>
+
+<!-- ============ PAGE 7: MIGRATION STRATEGY ============ -->
+<div class="page">
+  <h2>Price Migration Strategy</h2>
+  <p>Cutting from $21,000 to $8,900 with no narrative looks like desperation. Instead, reframe as a strategic product restructure.</p>
+
+  <h3>Four-Step Rollout</h3>
+
+  <h4>Step 1: Announce the "Next Generation" Program (Week 1&ndash;2)</h4>
+  <ul>
+    <li>Publicly relaunch as a restructured, tiered program</li>
+    <li>Messaging: <em>"We restructured our cybersecurity program to make world-class cyber education accessible to more people."</em></li>
+    <li>Frame as Neumont investing in accessibility, not cutting prices</li>
+    <li>Introduce 3-tier model as a new product line</li>
+  </ul>
+
+  <h4>Step 2: Grandfather Existing Students (Immediate)</h4>
+  <ul>
+    <li>Current $21,000 students automatically receive Tier 3 (Accelerator) benefits</li>
+    <li>Add "Founding Cohort" distinction to their credential</li>
+    <li>Turns a potential complaint into a perk</li>
+  </ul>
+
+  <h4>Step 3: "Charter Class" Launch Promotion (Weeks 2&ndash;8)</h4>
+  <ul>
+    <li>First 3 cohorts at new pricing get Charter Class rate: <strong>$7,900</strong> (Tier 2)</li>
+    <li>Creates urgency, rewards early adopters, generates enrollment volume fast</li>
+    <li>Goal: build testimonials and reviews from the Charter Class</li>
+  </ul>
+
+  <h4>Step 4: Stabilize at Standard Pricing (Week 8+)</h4>
+  <ul>
+    <li>$8,900 becomes the standard Tier 2 price</li>
+    <li>Use Charter Class testimonials in all marketing</li>
+    <li>Begin collecting and publishing employment outcomes data</li>
+  </ul>
+
+  <div class="callout">
+    <strong>What NOT to do:</strong>
+    <ul>
+      <li>Do not frame as a "sale" or "limited time discount" on the old price</li>
+      <li>Do not leave $21,000 visible anywhere &mdash; the old price is retired</li>
+      <li>Do not apologize for the old price</li>
+      <li>Do not use per-quarter pricing language ($10,500/quarter) &mdash; quote total program price only</li>
+    </ul>
+  </div>
+
+  <h3>Projected Timeline</h3>
+  <table>
+    <tr><th>Week</th><th>Milestone</th></tr>
+    <tr><td>1</td><td>Executive alignment on new pricing and tier structure</td></tr>
+    <tr><td>1&ndash;2</td><td>Design tier inclusions, legal review of job guarantee (Tier 3)</td></tr>
+    <tr><td>2&ndash;3</td><td>Build new pricing page, update all marketing materials</td></tr>
+    <tr><td>2&ndash;3</td><td>Restructure scholarship amounts, set up payment plan infrastructure</td></tr>
+    <tr><td>3</td><td>Announce program restructure publicly</td></tr>
+    <tr><td>3&ndash;4</td><td>Launch Charter Class promotion at $7,900</td></tr>
+    <tr><td>4&ndash;8</td><td>Enroll Charter Class cohorts, begin collecting testimonials</td></tr>
+    <tr><td>8+</td><td>Stabilize at $8,900, publish outcomes, optimize</td></tr>
+  </table>
+</div>
+
+<!-- ============ PAGE 8: COMPETITIVE POSITIONING SUMMARY ============ -->
+<div class="page">
+  <h2>How $8,900 Changes the Competitive Story</h2>
+
+  <h3>Before: Losing Every Comparison</h3>
+  <table>
+    <tr><th>Competitor</th><th>Prospect Thinks</th><th>Outcome</th></tr>
+    <tr><td>WGU ($18K&ndash;$28K)</td><td>"Same price but I get a degree + 16 certs"</td><td>Neumont loses</td></tr>
+    <tr><td>Springboard ($9,900)</td><td>"Half the price with a job guarantee"</td><td>Neumont loses</td></tr>
+    <tr><td>Google ($150&ndash;$300)</td><td>"This exists for $50/month?"</td><td>Neumont loses</td></tr>
+    <tr><td>Self-Study ($1,700)</td><td>"12x cheaper for the same exams"</td><td>Neumont loses</td></tr>
+  </table>
+
+  <h3>After: Winning on Value</h3>
+  <table>
+    <tr><th>Competitor</th><th>Prospect Thinks</th><th>Outcome</th></tr>
+    <tr class="highlight-row"><td>WGU ($18K&ndash;$28K)</td><td>"Neumont is half the price and I'm done in 20 weeks, not 3 years"</td><td><strong>Neumont wins on speed + price</strong></td></tr>
+    <tr class="highlight-row"><td>Springboard ($9,900)</td><td>"Similar price, but Neumont gives me 4 certs vs 1, plus accreditation"</td><td><strong>Neumont wins on value</strong></td></tr>
+    <tr class="highlight-row"><td>Google ($150&ndash;$300)</td><td>"Google is an intro; Neumont is the real career launch"</td><td><strong>Neumont wins on depth</strong></td></tr>
+    <tr class="highlight-row"><td>Self-Study ($1,700)</td><td>"I'll probably never finish on my own &mdash; $8,900 is worth the structure"</td><td><strong>Neumont wins on completion</strong></td></tr>
+  </table>
+
+  <h3>The New Positioning Statement</h3>
+  <div class="callout" style="font-size: 12pt; text-align: center;">
+    <em>"The fastest accredited path to 4 CompTIA certifications &mdash;<br>20 weeks, 100% online, exam fees included."</em>
+  </div>
+
+  <h3>Three Things to Say in Every Conversation</h3>
+  <table>
+    <tr><th>#</th><th>Message</th><th>Why It Wins</th></tr>
+    <tr><td>1</td><td><strong>"4 certifications in 20 weeks."</strong></td><td>No competitor matches this cert density + speed combination</td></tr>
+    <tr><td>2</td><td><strong>"NWCCU accredited. 32 transferable credits."</strong></td><td>Separates from every bootcamp in the market</td></tr>
+    <tr><td>3</td><td><strong>"Exam fees included. Career support for life."</strong></td><td>Eliminates hidden costs &mdash; competitors charge $400+ per exam on top</td></tr>
+  </table>
+</div>
+
+<!-- ============ PAGE 9: RECOMMENDATION SUMMARY ============ -->
+<div class="page">
+  <h2>Executive Summary &amp; Recommendation</h2>
+
+  <div class="callout" style="font-size: 11pt;">
+    <strong>Recommendation:</strong> Reduce the Cybersecurity Certificate program price from $21,000 to <strong>$8,900</strong>, restructure into three tiers ($3,900 / $8,900 / $12,900), and relaunch as a "Next Generation" program with Charter Class pricing to generate immediate enrollment volume.
+  </div>
+
+  <h3>Key Rationale</h3>
+  <table>
+    <tr><th>Factor</th><th>Current ($21K)</th><th>Proposed ($8,900)</th></tr>
+    <tr><td>Price vs. perceived value</td><td>Above ceiling ($17K max)</td><td>Within value zone</td></tr>
+    <tr><td>vs. WGU (full degree)</td><td>Same price, far less value</td><td>Half the price, speed advantage</td></tr>
+    <tr><td>vs. Springboard (job guarantee)</td><td>2x price, no guarantee</td><td>Similar price, 4x the certs</td></tr>
+    <tr><td>Employer tuition eligibility</td><td>Above most limits</td><td>Within most limits</td></tr>
+    <tr><td>Psychological threshold</td><td>Above $10K barrier</td><td>Below $10K barrier</td></tr>
+    <tr><td>Per-cert cost</td><td>$5,250/cert</td><td>$2,225/cert (best in market)</td></tr>
+    <tr><td>Est. enrollment / start</td><td>1&ndash;3</td><td>10&ndash;15</td></tr>
+    <tr><td>Est. annual revenue</td><td>~$420,000</td><td>~$1,112,500</td></tr>
+    <tr class="highlight-row"><td><strong>Revenue change</strong></td><td></td><td><strong>+165%</strong></td></tr>
+  </table>
+
+  <h3>Immediate Actions Required</h3>
+  <table>
+    <tr><th>Priority</th><th>Action</th><th>Timeline</th></tr>
+    <tr><td>1</td><td>Executive decision on $8,900 target price</td><td>This week</td></tr>
+    <tr><td>2</td><td>Design 3-tier structure and define inclusions</td><td>Week 1&ndash;2</td></tr>
+    <tr><td>3</td><td>Legal review of Tier 3 job guarantee model</td><td>Week 2&ndash;3</td></tr>
+    <tr><td>4</td><td>Contact all existing students for testimonials</td><td>Immediately</td></tr>
+    <tr><td>5</td><td>Build "Next Generation" launch messaging</td><td>Week 2&ndash;3</td></tr>
+    <tr><td>6</td><td>Redesign pricing page per new tier structure</td><td>Week 3&ndash;4</td></tr>
+    <tr><td>7</td><td>Set up payment plan infrastructure</td><td>Week 2&ndash;4</td></tr>
+    <tr><td>8</td><td>Launch Charter Class at $7,900</td><td>Week 4</td></tr>
+    <tr><td>9</td><td>Restructure ad spend (40% to Google Search)</td><td>Week 3&ndash;4</td></tr>
+    <tr><td>10</td><td>Build email nurture sequence for leads</td><td>Week 2&ndash;3</td></tr>
+  </table>
+
+  <h3>Risk Assessment</h3>
+  <table>
+    <tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr>
+    <tr><td>Revenue drops short-term</td><td>Low</td><td>Even conservative enrollment lift (6/start) exceeds current revenue</td></tr>
+    <tr><td>Brand perception of "cheap"</td><td>Low</td><td>$8,900 is premium vs. Google/self-study; "Next Generation" framing avoids discount optics</td></tr>
+    <tr><td>Existing students feel overcharged</td><td>Medium</td><td>Grandfather into Tier 3 (Accelerator) with all premium benefits</td></tr>
+    <tr><td>Tier 3 job guarantee payouts</td><td>Low</td><td>189K annual openings + 4 certs = high employability; model financially before launch</td></tr>
+  </table>
+
+  <div class="callout-green" style="margin-top: 20px;">
+    <strong>Bottom line:</strong> The program's genuine strengths &mdash; 4 certs in 20 weeks, NWCCU accreditation, exam fees included, DoD qualification &mdash; are real and marketable. But at $21,000 with no social proof, those strengths are invisible. At $8,900 with a tiered structure, the value proposition becomes self-evident, the competitive comparisons flip in Neumont's favor, and enrollment volume unlocks the social proof flywheel that makes everything else work.
+  </div>
+
+  <div class="footer">
+    Neumont University &mdash; Cybersecurity Certificate Pricing Recommendation &mdash; March 2026 &mdash; Confidential
+  </div>
+</div>
+
+</body>
+</html>

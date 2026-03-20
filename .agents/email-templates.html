@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neumont Cybersecurity — Email Nurture Sequence</title>
+<style>
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #f0f0f5;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+  .sequence-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .sequence-header h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    font-weight: 800;
+  }
+  .sequence-header p {
+    font-size: 15px;
+    color: #b0b8d0;
+    margin: 0;
+  }
+  .sequence-nav {
+    background: #1a1a2e;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid #6c63ff;
+  }
+  .sequence-nav a {
+    color: #b0b8d0;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .sequence-nav a:hover, .sequence-nav a:focus {
+    background: #6c63ff;
+    color: #fff;
+  }
+  .email-section {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .email-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .email-number {
+    background: #6c63ff;
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .email-meta-text h2 {
+    font-size: 18px;
+    margin: 0;
+    color: #1a1a2e;
+  }
+  .email-meta-text .email-timing {
+    font-size: 13px;
+    color: #888;
+    margin: 2px 0 0;
+  }
+  .email-purpose {
+    background: #eef0ff;
+    border-left: 3px solid #6c63ff;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 16px;
+    border-radius: 0 6px 6px 0;
+  }
+  .email-purpose strong { color: #6c63ff; }
+
+  /* The actual email preview */
+  .email-container {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .email-header-bar {
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+    padding: 16px 24px;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+  }
+  .email-header-bar .field-label {
+    color: #999;
+    display: inline-block;
+    width: 70px;
+    text-align: right;
+    margin-right: 8px;
+    font-weight: 500;
+  }
+  .email-header-bar .subject-line {
+    color: #1a1a2e;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .email-header-bar .preview-text {
+    color: #999;
+    font-style: italic;
+  }
+  .email-body {
+    padding: 32px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #333;
+  }
+  .email-body p {
+    margin: 0 0 16px;
+  }
+  .email-body strong {
+    color: #1a1a2e;
+  }
+  .email-body h3 {
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 15px;
+    color: #1a1a2e;
+    margin: 24px 0 8px;
+    font-weight: 700;
+  }
+  .email-body ul, .email-body ol {
+    margin: 0 0 16px;
+    padding-left: 24px;
+  }
+  .email-body li {
+    margin: 6px 0;
+  }
+  .email-body .signature {
+    margin-top: 24px;
+    color: #666;
+  }
+  .email-body .ps {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #888;
+    border-top: 1px solid #eee;
+    padding-top: 16px;
+  }
+  .email-body .cta-button {
+    display: inline-block;
+    background: #6c63ff;
+    color: #fff !important;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 8px 0 16px;
+    letter-spacing: 0.3px;
+  }
+  .email-body .cta-link {
+    color: #6c63ff;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 14px;
+  }
+  .email-body .stat-block {
+    background: #f8f8fc;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .email-body .stat-block p {
+    margin: 4px 0;
+  }
+  .email-body .comparison-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 14px;
+  }
+  .email-body .comparison-row:last-child { border-bottom: none; }
+  .email-body .comparison-row .comp-name { font-weight: 600; color: #1a1a2e; }
+  .email-body .comparison-row .comp-price { color: #888; }
+  .email-body .arrow-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .email-body .arrow-list li {
+    padding-left: 20px;
+    position: relative;
+  }
+  .email-body .arrow-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #6c63ff;
+    font-weight: 700;
+  }
+  .email-body .check-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .email-body .check-list li {
+    padding-left: 22px;
+    position: relative;
+  }
+  .email-body .check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #38a169;
+    font-weight: 700;
+  }
+  .email-body hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 24px 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .email-body { padding: 20px; }
+    .email-header-bar { padding: 12px 16px; }
+    .email-meta { gap: 12px; }
+    .email-section { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sequence-header">
+  <h1>Neumont Cybersecurity Certificate</h1>
+  <p>10-Email Nurture Sequence &bull; 21-Day Drip &bull; Ready to Deploy</p>
+</div>
+
+<nav class="sequence-nav">
+  <a href="#email-1">1: Welcome</a>
+  <a href="#email-2">2: Opportunity</a>
+  <a href="#email-3">3: 20 Weeks</a>
+  <a href="#email-4">4: Career Path</a>
+  <a href="#email-5">5: Investment</a>
+  <a href="#email-6">6: Comparison</a>
+  <a href="#email-7">7: Certifications</a>
+  <a href="#email-8">8: No Experience</a>
+  <a href="#email-9">9: Urgency</a>
+  <a href="#email-10">10: Final</a>
+</nav>
+
+<!-- ==================== EMAIL 1 ==================== -->
+<div class="email-section" id="email-1">
+  <div class="email-meta">
+    <div class="email-number">1</div>
+    <div class="email-meta-text">
+      <h2>Welcome &amp; Expectations</h2>
+      <div class="email-timing">Sends immediately (within 5 minutes of form submit)</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Deliver value, set expectations, humanize the sender, prompt a reply to gauge intent.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">Your cybersecurity career plan from Neumont</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">Here's what happens next (and a quick question for you)</span></div>
+    </div>
+    <div class="email-body">
+      <p>Hi {{first_name}},</p>
+
+      <p>Thanks for your interest in Neumont's Cybersecurity &amp; Data Protection Certificate.</p>
+
+      <p>Here's what to expect from us:</p>
+
+      <ol>
+        <li>I'll reach out within 24 hours to answer your questions and help you figure out if this is the right fit.</li>
+        <li>Over the next couple of weeks, I'll send you some genuinely useful info about cybersecurity careers, the certification process, and what the program looks like day-to-day.</li>
+        <li>No pressure, no spam. If it's not for you, just say so.</li>
+      </ol>
+
+      <p>Quick overview of what you'd be getting into:</p>
+
+      <ul>
+        <li>20 weeks, 100% online</li>
+        <li>Prepares you for 4 CompTIA certifications (A+, Network+, Security+, CySA+)</li>
+        <li>Neumont covers all CompTIA exam fees</li>
+        <li>NWCCU accredited — you earn 32 real college credits</li>
+        <li>Next start date: <strong>{{next_start_date}}</strong></li>
+      </ul>
+
+      <p>One question — <strong>what's driving your interest in cybersecurity right now?</strong> Hit reply and let me know. It helps me point you in the right direction.</p>
+
+      <p class="signature">
+        Talk soon,<br>
+        {{advisor_name}}<br>
+        Admissions Team, Neumont University
+      </p>
+
+      <p class="ps">P.S. If you'd rather just jump on a quick call, grab a time here: <a href="#" class="cta-link">Schedule a 15-minute call</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 2 ==================== -->
+<div class="email-section" id="email-2">
+  <div class="email-meta">
+    <div class="email-number">2</div>
+    <div class="email-meta-text">
+      <h2>The Opportunity</h2>
+      <div class="email-timing">Day 1 (next day after signup)</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Establish the market opportunity with salary and demand data. Make the career feel real and urgent.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">189,000 cybersecurity jobs are open right now</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">And most of them don't require a degree</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>Here's a number worth sitting with: there are <strong>189,000 unfilled cybersecurity positions</strong> in the U.S. right now.</p>
+
+      <p>Not projected. Not "by 2030." Right now, today.</p>
+
+      <p>Here's what makes cybersecurity different from most "hot" job markets:</p>
+
+      <h3>The demand is structural, not trendy.</h3>
+      <p>Every company with a network, database, or cloud account needs someone protecting it. That's every company. And 70% of senior leaders say they <em>still</em> can't find enough qualified people.</p>
+
+      <h3>The pay reflects the shortage.</h3>
+
+      <div class="stat-block">
+        <p><strong>$82,129/year</strong> — average salary for CompTIA cybersecurity cert holders</p>
+        <p><strong>$65K–$85K</strong> — entry-level SOC Analyst range</p>
+        <p><strong>$75K–$100K</strong> — mid-level Security Analyst range</p>
+      </div>
+
+      <h3>The growth isn't slowing down.</h3>
+      <p>Cybersecurity specialist roles are growing at <strong>253% above the national average</strong> for all occupations (Bureau of Labor Statistics, 2022–2032 projections).</p>
+
+      <p>The catch? Employers need people with <strong>recognized credentials</strong>. Specific certifications. Not "I watched some YouTube videos" or "I'm self-taught."</p>
+
+      <p>CompTIA Security+ is the #1 certification employers look for in entry-level cybersecurity hires. It's also the baseline requirement for every DoD and federal government cybersecurity position.</p>
+
+      <p>Neumont's program prepares you for Security+ <em>and</em> three additional CompTIA certs — in 20 weeks.</p>
+
+      <p>More on the program tomorrow. For now, let that job market data sink in.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">Schedule a call to learn more</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 3 ==================== -->
+<div class="email-section" id="email-3">
+  <div class="email-meta">
+    <div class="email-number">3</div>
+    <div class="email-meta-text">
+      <h2>Can You Learn Cybersecurity in 20 Weeks?</h2>
+      <div class="email-timing">Day 3</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Kill the "20 weeks isn't enough" objection. Show the curriculum structure so it feels real and achievable.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">Can you actually learn cybersecurity in 20 weeks?</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">Here's what you're really learning — and what you're not</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>"20 weeks? That seems fast. Is that really enough?"</p>
+
+      <p>It's the most common question we hear. And it's a fair one. So here's the honest answer.</p>
+
+      <p><strong>What you won't be in 20 weeks:</strong> A senior security architect. That takes years of on-the-job experience. We're not pretending otherwise.</p>
+
+      <p><strong>What you will be in 20 weeks:</strong> Certified and job-ready for entry-level to mid-level cybersecurity roles paying $65K–$95K.</p>
+
+      <p>Here's how the math works:</p>
+
+      <p>The program is <strong>480 contact hours</strong> across 6 courses, spread over two 10-week quarters. That's the equivalent of a full year of college coursework compressed into 20 weeks.</p>
+
+      <p>And you're not sitting through theory lectures. You're doing:</p>
+
+      <ul>
+        <li>Hands-on threat detection and incident response</li>
+        <li>Real-world attack and defense simulations</li>
+        <li>Ethical hacking and penetration testing</li>
+        <li>SIEM tool configuration and security analytics</li>
+        <li>A capstone project applying everything you've learned</li>
+      </ul>
+
+      <p>You walk out prepared for <strong>4 industry certifications</strong>:</p>
+
+      <h3>Quarter 1</h3>
+      <ul class="arrow-list">
+        <li>CIT110: IT Fundamentals — prepares for <strong>CompTIA A+ Core 1</strong></li>
+        <li>CIT111: Software Essentials — prepares for <strong>CompTIA A+ Core 2</strong></li>
+        <li>CIT120: Networking &amp; Cloud — prepares for <strong>CompTIA Network+</strong></li>
+      </ul>
+
+      <h3>Quarter 2</h3>
+      <ul class="arrow-list">
+        <li>CIT130: Intro to Cybersecurity — prepares for <strong>CompTIA Security+</strong></li>
+        <li>CIT140: Core Concepts — pen testing, forensics, incident response</li>
+        <li>CIT150: Advanced Cybersecurity — prepares for <strong>CompTIA CySA+</strong></li>
+      </ul>
+
+      <p>Most bootcamps prep you for one cert. Maybe two. We give you all four — and we cover the exam fees.</p>
+
+      <p>The program starts with zero assumed cybersecurity experience. If you can use a computer comfortably, you have what it takes to start.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">See the full curriculum breakdown</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 4 ==================== -->
+<div class="email-section" id="email-4">
+  <div class="email-meta">
+    <div class="email-number">4</div>
+    <div class="email-meta-text">
+      <h2>Your First Cybersecurity Job</h2>
+      <div class="email-timing">Day 5</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Make the career outcome tangible. Show specific job titles, salary ranges, and a progression path.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">What your first cybersecurity job actually looks like</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">SOC Analyst, Security Specialist, Threat Intel — here's the path</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>Let me paint a picture of where you could be 6 months from today.</p>
+
+      <p>You've finished the program. You've passed your CompTIA Security+ and CySA+ exams. Your resume now has four industry certifications and 32 accredited college credits on it.</p>
+
+      <p>Here's what opens up:</p>
+
+      <h3>With CompTIA A+ (your foundation)</h3>
+      <p>Help Desk Technician, IT Support Specialist, Desktop Support — <strong>$40K–$55K</strong><br>
+      <em>Not the end goal, but a paycheck while you pursue the higher roles.</em></p>
+
+      <h3>With CompTIA Security+ (the one employers want most)</h3>
+      <div class="stat-block">
+        <p>Cybersecurity Specialist — <strong>$70K–$95K</strong></p>
+        <p>Information Security Analyst — <strong>$75K–$100K</strong></p>
+        <p>SOC Analyst — <strong>$65K–$85K</strong></p>
+        <p>Security Administrator — <strong>$70K–$90K</strong></p>
+      </div>
+
+      <h3>With CompTIA CySA+ (your differentiator)</h3>
+      <div class="stat-block">
+        <p>Cybersecurity Analyst — <strong>$80K–$105K</strong></p>
+        <p>Threat Intelligence Analyst — <strong>$85K–$110K</strong></p>
+        <p>Vulnerability Analyst — <strong>$80K–$100K</strong></p>
+        <p>Incident Response Specialist — <strong>$85K–$110K</strong></p>
+        <p>Security Engineer — <strong>$90K–$120K</strong></p>
+      </div>
+
+      <h3>Federal / DoD Roles</h3>
+      <p>CompTIA Security+ and CySA+ both meet <strong>DoD 8140/8570 baseline requirements</strong>. That means you qualify for cybersecurity positions with the military, defense contractors (Boeing, Raytheon, Lockheed Martin), and federal agencies. These roles often come with clearance eligibility and strong benefits packages.</p>
+
+      <p>That's not the ceiling. That's where you <em>start</em>.</p>
+
+      <p>Within 2–3 years, senior roles at <strong>$100K–$130K+</strong> are realistic for people who began with the right certification stack. The right stack is exactly what this program teaches.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">Talk to admissions about your career path</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 5 ==================== -->
+<div class="email-section" id="email-5">
+  <div class="email-meta">
+    <div class="email-number">5</div>
+    <div class="email-meta-text">
+      <h2>The Investment</h2>
+      <div class="email-timing">Day 7</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Handle the price objection head-on. Anchor against alternatives and outcomes. Introduce financial aid options.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">Let's talk about the investment</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">What $8,900 actually gets you — and what it doesn't cost</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>I'm not going to dance around this. Let's talk money.</p>
+
+      <p>Neumont's Cybersecurity &amp; Data Protection Certificate is <strong>$8,900</strong>. That's a real number. So let me break down exactly what it buys — and what the alternatives actually cost when you look closely.</p>
+
+      <h3>What $8,900 gets you:</h3>
+
+      <ul class="check-list">
+        <li>4 CompTIA certification preps (A+, Network+, Security+, CySA+)</li>
+        <li>All CompTIA exam fees covered — that's $1,400+ in exams alone</li>
+        <li>32 accredited college credits from an NWCCU-accredited university</li>
+        <li>480 hours of hands-on, instructor-designed curriculum</li>
+        <li>Lifetime career support — resume help, employer introductions, even after you graduate</li>
+        <li>A credential that meets DoD 8140/8570 requirements for federal cybersecurity roles</li>
+      </ul>
+
+      <h3>What the alternatives really cost:</h3>
+
+      <p><strong>Self-study for all 4 CompTIA exams: ~$1,700</strong> in exam fees alone, plus $500–$2,000 in study materials. No structure. No accountability. No hands-on labs. Most people never finish. And at ~$6,800/month in lost cybersecurity salary, three months of procrastination costs more than the program.</p>
+
+      <p><strong>Google Cybersecurity Certificate: $49/month.</strong> Great introduction. But it only prepares you for one cert, isn't accredited, doesn't include exam fees, and doesn't meet DoD requirements. It's a starting point, not a career launch.</p>
+
+      <p><strong>Bootcamps (Springboard, Fullstack): $9,000–$16,900.</strong> Similar price range, but they typically prep for one certification, not four. None are accredited. None include exam fees. None award college credits.</p>
+
+      <p><strong>WGU bachelor's degree: $18,000–$28,000.</strong> Exceptional value if you have 2–3 years. If you need to be earning in cybersecurity in 6 months, it's not the right path.</p>
+
+      <h3>The ROI math:</h3>
+
+      <div class="stat-block">
+        <p><strong>$8,900</strong> invested → <strong>$82,000</strong> average annual salary</p>
+        <p>That's a payback period of about <strong>6 weeks</strong> into your new job.</p>
+      </div>
+
+      <h3>Ways to reduce your cost:</h3>
+
+      <ul>
+        <li><strong>Military Appreciation Scholarship:</strong> Up to $2,500 off</li>
+        <li><strong>GI Bill:</strong> Can cover most or all of tuition for eligible veterans</li>
+        <li><strong>Service Scholarship:</strong> For first responders and community service</li>
+        <li><strong>Payment plans:</strong> As low as $785/month over 12 months</li>
+        <li><strong>Employer tuition assistance:</strong> $8,900 falls within most corporate reimbursement limits</li>
+      </ul>
+
+      <p>If money is the main thing between you and a cybersecurity career, let's talk about it. I can walk through your specific situation — GI Bill eligibility, scholarships, payment plans — and figure out what this actually looks like for you.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">Schedule a call about financing options</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 6 ==================== -->
+<div class="email-section" id="email-6">
+  <div class="email-meta">
+    <div class="email-number">6</div>
+    <div class="email-meta-text">
+      <h2>Honest Competitive Comparison</h2>
+      <div class="email-timing">Day 9</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Build trust through radical transparency. Compare Neumont to every alternative honestly — including where others win.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">Neumont vs. Google, bootcamps, and self-study — an honest look</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">We're not the cheapest option. Here's why that's okay.</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>You've probably been researching other options. Good. You should. This is a real investment and you deserve to compare.</p>
+
+      <p>So let me do the comparison for you — honestly.</p>
+
+      <hr>
+
+      <h3>Google Cybersecurity Certificate — $150–$300</h3>
+      <p><strong>The good:</strong> Incredible value for an introduction. Google's brand carries weight. Coursera's platform is solid.</p>
+      <p><strong>The gap:</strong> Prepares for one cert (Security+) at a surface level. Not accredited. No college credits. No exam fees. Employers increasingly see it as "step one," not "job-ready."</p>
+      <p><em>If you want to explore whether cybersecurity interests you, start here. If you already know, you need more.</em></p>
+
+      <hr>
+
+      <h3>CompTIA Self-Study — ~$1,700</h3>
+      <p><strong>The good:</strong> Cheapest path to the same four certifications. Massive ecosystem of free study resources.</p>
+      <p><strong>The gap:</strong> Most people never finish. No structure, no instructor, no labs, no accountability. There's a reason most people who say "I'll study on my own" are still saying it a year later.</p>
+
+      <hr>
+
+      <h3>Springboard — $9,900</h3>
+      <p><strong>The good:</strong> Job guarantee. 1:1 mentorship. Strong reviews. Similar price point.</p>
+      <p><strong>The gap:</strong> Prepares for one cert (Security+), not four. Six months, not 20 weeks. Not accredited. No college credits. No exam fees included.</p>
+
+      <hr>
+
+      <h3>WGU Bachelor's Degree — $18,000–$28,000</h3>
+      <p><strong>The good:</strong> Full bachelor's degree. 16 certifications included. Accredited. If you have 2–3 years, this is hard to beat on total value.</p>
+      <p><strong>The gap:</strong> Takes 2–3 years minimum. If you need to be job-ready in 6 months, the timeline doesn't work.</p>
+
+      <hr>
+
+      <h3>SANS Institute — $7,000–$9,000 per course</h3>
+      <p><strong>The good:</strong> Gold standard in cybersecurity training. GIAC certifications carry the highest weight.</p>
+      <p><strong>The gap:</strong> Designed for experienced professionals, not career changers. Comparable scope would cost $28K–$36K.</p>
+
+      <hr>
+
+      <h3>Neumont — $8,900</h3>
+      <p>4 CompTIA certs. 20 weeks. NWCCU accredited. 32 college credits. All exam fees covered. Lifetime career support. DoD 8140/8570 qualifying.</p>
+
+      <p>We're not the cheapest. We're not the most famous brand. But per-certification, per-dollar, per-week — <strong>no one delivers more career-ready value in less time.</strong></p>
+
+      <p>That's not a sales pitch. That's arithmetic.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">Still have questions? Let's talk</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 7 ==================== -->
+<div class="email-section" id="email-7">
+  <div class="email-meta">
+    <div class="email-number">7</div>
+    <div class="email-meta-text">
+      <h2>Why Certifications Are Gatekeepers</h2>
+      <div class="email-timing">Day 12</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Build authority. Explain that CompTIA certs aren't optional — they're how ATS systems filter resumes. Make the certification stack feel essential, not nice-to-have.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">The reason HR filters your resume before a human sees it</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">It comes down to four letters</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>Here's something most cybersecurity career advice doesn't mention:</p>
+
+      <p><strong>It doesn't matter how much you know if your resume gets filtered out before a human sees it.</strong></p>
+
+      <p>Most companies use applicant tracking systems (ATS) to screen resumes. For entry-level cybersecurity roles, the ATS is looking for specific keywords. And the #1 keyword, across industries, across company sizes, is:</p>
+
+      <div class="stat-block" style="text-align:center;">
+        <p style="font-size: 22px; margin: 0;"><strong>CompTIA Security+</strong></p>
+      </div>
+
+      <p>It's not a nice-to-have. It's a gatekeeper:</p>
+
+      <ul>
+        <li>Required for <strong>every</strong> DoD cybersecurity position (8140/8570 directive)</li>
+        <li>Listed in <strong>80%+</strong> of entry-level security job postings</li>
+        <li>The baseline certification that HR, hiring managers, and ATS systems recognize as "qualified"</li>
+      </ul>
+
+      <p>Security+ gets you past the filter. But it doesn't set you apart. Everyone applying for cybersecurity roles has Security+ or is working on it.</p>
+
+      <h3>CySA+ is what separates you.</h3>
+
+      <p>CompTIA CySA+ signals you can do real threat detection, analysis, and incident response — not just pass a multiple-choice exam. It's a mid-level certification that most entry-level candidates don't have.</p>
+
+      <p>Having <em>both</em> Security+ AND CySA+ puts you ahead of the vast majority of career changers who show up with a single cert and hope.</p>
+
+      <p>Now add A+ and Network+ as your foundation, and you have a complete story:</p>
+
+      <ul class="arrow-list">
+        <li><strong>A+</strong> says "I understand IT fundamentals"</li>
+        <li><strong>Network+</strong> says "I understand how systems connect"</li>
+        <li><strong>Security+</strong> says "I can protect those systems"</li>
+        <li><strong>CySA+</strong> says "I can detect and respond to threats against those systems"</li>
+      </ul>
+
+      <p>That's not a list of certifications. That's a <strong>career narrative</strong>. And hiring managers read it exactly that way.</p>
+
+      <p>Neumont prepares you for all four. In 20 weeks. And covers the exam fees.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">Ready to build your certification stack?</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 8 ==================== -->
+<div class="email-section" id="email-8">
+  <div class="email-meta">
+    <div class="email-number">8</div>
+    <div class="email-meta-text">
+      <h2>No Tech Background? Read This.</h2>
+      <div class="email-timing">Day 15</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Address the deepest anxiety — "Am I smart enough / technical enough to do this?" Normalize the fear and dismantle it with program design.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">No tech background? Read this before you decide.</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">The program was built for career changers — not IT veterans</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>The most common thing I hear from people considering this program — more than price, more than time, more than anything else — is this:</p>
+
+      <p><em>"I'm interested, but I don't have a technical background. Can I actually do this?"</em></p>
+
+      <p>I hear it from teachers pivoting to tech. From retail managers. From veterans transitioning to civilian careers. From people in their 30s, 40s, and 50s who feel like the window might have closed.</p>
+
+      <p><strong>It hasn't.</strong></p>
+
+      <p>Here's why this program works for people without a tech background:</p>
+
+      <h3>You start at the very beginning.</h3>
+      <p>The first course, IT Fundamentals, assumes nothing. Computer hardware. Software. Operating systems. Troubleshooting. You build the foundation before you ever touch cybersecurity. Nobody throws you into the deep end.</p>
+
+      <h3>It builds in sequence.</h3>
+      <p>IT Fundamentals → Software Essentials → Networking → Intro to Cybersecurity → Core Concepts → Advanced Cybersecurity. Each course builds directly on the last. There are no gaps. There are no moments where the instructor says "as you already know..." because the curriculum doesn't assume you already know anything.</p>
+
+      <h3>It's hands-on, not lecture-based.</h3>
+      <p>You learn by doing — labs, simulations, real-world attack and defense scenarios. Not by watching someone talk at a whiteboard. Research consistently shows that hands-on learning produces better outcomes, especially for technical skills.</p>
+
+      <h3>The admissions bar is achievable.</h3>
+      <p>High school diploma or GED, plus basic computer literacy — you can navigate an operating system, use common software, work online. That's it. No prior IT experience. No coding knowledge. No math prerequisites.</p>
+
+      <hr>
+
+      <p><strong>The people who succeed here aren't the ones with prior experience.</strong> They're the ones who are motivated and willing to put in the work for 20 weeks.</p>
+
+      <p>If that's you — and the fact that you're still reading these emails suggests it is — you can do this.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">Let's talk about whether this is right for you</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 9 ==================== -->
+<div class="email-section" id="email-9">
+  <div class="email-meta">
+    <div class="email-number">9</div>
+    <div class="email-meta-text">
+      <h2>Enrollment Deadline</h2>
+      <div class="email-timing">Day 18</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Create urgency tied to a specific enrollment deadline. Give a clear 3-step action plan. Reframe delay as a cost.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">{{next_start_date}} is coming up</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">Enrollment closes {{enrollment_close_date}} — here's what I'd do</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>Quick update: enrollment for our <strong>{{next_start_date}} cohort</strong> closes on <strong>{{enrollment_close_date}}</strong>.</p>
+
+      <p>If you've been weighing this, here's what I'd suggest:</p>
+
+      <h3>Step 1: Get your questions answered.</h3>
+      <p>Schedule a 15-minute call with me. No commitment. No hard sell. Just a conversation about whether this is the right move for your situation. If it's not, I'll tell you.</p>
+
+      <h3>Step 2: Ask about financial options.</h3>
+      <p>GI Bill. Military scholarship. Payment plans. Employer tuition assistance. Most students pay less than the sticker price, and some veterans pay nothing out of pocket. You won't know until we talk through it.</p>
+
+      <h3>Step 3: Decide if the timing works.</h3>
+      <p>If {{next_start_date}} doesn't work, the next start is {{following_start_date}}. There's always another start every 5 weeks.</p>
+
+      <p>But here's what I've noticed over the years: the people who say "I'll catch the next one" usually say it again five weeks later. And again after that.</p>
+
+      <div class="stat-block">
+        <p>Every start date you let pass is another <strong>20 weeks</strong> before you're certified.</p>
+        <p>Another 20 weeks before you're job-hunting in a field with <strong>189,000 openings</strong>.</p>
+        <p>Another 20 weeks of your current salary instead of <strong>$82K</strong>.</p>
+      </div>
+
+      <p>The cybersecurity job market isn't waiting. The only question is when you step into it.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <a href="#" class="cta-button">Book your 15-minute call</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EMAIL 10 ==================== -->
+<div class="email-section" id="email-10">
+  <div class="email-meta">
+    <div class="email-number">10</div>
+    <div class="email-meta-text">
+      <h2>Last Thing From Me</h2>
+      <div class="email-timing">Day 21</div>
+    </div>
+  </div>
+  <div class="email-purpose"><strong>Purpose:</strong> Final push. Acknowledge the three real barriers (money, timing, doubt), address each directly, and end with respect. Leave the door open.</div>
+  <div class="email-container">
+    <div class="email-header-bar">
+      <div><span class="field-label">From:</span> Sarah at Neumont &lt;sarah@neumont.edu&gt;</div>
+      <div><span class="field-label">Subject:</span> <span class="subject-line">Last thing from me</span></div>
+      <div><span class="field-label">Preview:</span> <span class="preview-text">If you're still on the fence, one of these three things is why</span></div>
+    </div>
+    <div class="email-body">
+      <p>{{first_name}},</p>
+
+      <p>This is my last planned email, so I'll keep it short and honest.</p>
+
+      <p>If you're still on the fence about Neumont's Cybersecurity Certificate, it's probably one of three things:</p>
+
+      <h3>1. The money.</h3>
+      <p>Fair. $8,900 is a real investment. But here's the reframe: it's <strong>11%</strong> of your first year's salary in cybersecurity ($82K average). It's 6 weeks of post-certification earnings. It's less than most people spend on a used car — and a car doesn't pay you $82K a year.</p>
+      <p>If finances are the barrier, let's talk. GI Bill, military scholarships, payment plans at $785/month, employer tuition assistance — there are more options than you think.</p>
+
+      <h3>2. The timing.</h3>
+      <p>"Not right now" is the most common reason people never change careers. There will always be a reason to wait — a busy month, a family obligation, a more "convenient" time that never arrives.</p>
+      <p>Classes start every 5 weeks. But you have to pick one.</p>
+
+      <h3>3. The doubt.</h3>
+      <p>"Can I really do this?" Yes. The program is built for people with no tech background. The only prerequisite is a high school diploma and the willingness to show up for 20 weeks. You don't need to be a tech person. You just need to be willing to become one.</p>
+
+      <hr>
+
+      <p>If none of those are the issue and this just isn't for you — genuinely, no hard feelings. I appreciate you considering us.</p>
+
+      <p>But if one of them IS the issue, the next step is a 15-minute phone call. Not an enrollment session. Not a high-pressure pitch. Just a conversation.</p>
+
+      <a href="#" class="cta-button">Book a 15-minute call</a>
+
+      <p>Or just reply to this email. I read every one.</p>
+
+      <p class="signature">{{advisor_name}}</p>
+
+      <p class="ps">P.S. If the timing isn't right today, I'll check in once a month with cybersecurity career resources and program updates. You can unsubscribe anytime. And whenever you're ready — even if it's 6 months from now — just reply to any of my emails. I'll be here.</p>
+    </div>
+  </div>
+</div>
+
+<div style="max-width: 700px; margin: 40px auto; padding: 0 20px;">
+  <div style="background: #1a1a2e; color: #fff; border-radius: 12px; padding: 32px; text-align: center;">
+    <h2 style="color: #fff; border: none; margin: 0 0 8px; font-size: 20px;">Sequence Complete</h2>
+    <p style="color: #b0b8d0; margin: 0 0 16px; font-size: 14px;">Leads who don't convert enter monthly nurture. Leads who book a call enter the admissions follow-up cadence.</p>
+    <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-top: 16px;">
+      <div>
+        <div style="font-size: 28px; font-weight: 800; color: #6c63ff;">10</div>
+        <div style="font-size: 11px; color: #888;">Emails</div>
+      </div>
+      <div>
+        <div style="font-size: 28px; font-weight: 800; color: #6c63ff;">21</div>
+        <div style="font-size: 11px; color: #888;">Days</div>
+      </div>
+      <div>
+        <div style="font-size: 28px; font-weight: 800; color: #6c63ff;">7</div>
+        <div style="font-size: 11px; color: #888;">Objections Addressed</div>
+      </div>
+      <div>
+        <div style="font-size: 28px; font-weight: 800; color: #6c63ff;">10</div>
+        <div style="font-size: 11px; color: #888;">CTAs to Book a Call</div>
+      </div>
+    </div>
+  </div>
+  <p style="text-align: center; font-size: 11px; color: #aaa; margin-top: 16px;">Neumont University — Cybersecurity Certificate Email Sequence — March 2026 — Internal Use</p>
+</div>
+
+</body>
+</html>
